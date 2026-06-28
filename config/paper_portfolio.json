@@ -1,0 +1,52 @@
+{
+  "initial_cash": 1500.0,
+  "assets": ["NVDA", "GOOGL", "META", "MSFT", "AMZN", "AVGO", "AMD", "TSM"],
+  "base_weights": {
+    "NVDA": 0.125,
+    "GOOGL": 0.125,
+    "META": 0.125,
+    "MSFT": 0.125,
+    "AMZN": 0.125,
+    "AVGO": 0.125,
+    "AMD": 0.125,
+    "TSM": 0.125
+  },
+  "risk_limits": {
+    "max_single_stock_weight": 0.35,
+    "max_total_invested_weight": 0.80,
+    "min_trade_dollars": 25.0,
+    "transaction_cost_bps": 10.0,
+    "allow_fractional_shares": true,
+    "allow_shorting": false,
+    "allow_margin": false,
+    "market_regime": {
+      "risk_on_multiplier": 1.0,
+      "neutral_multiplier": 0.7,
+      "risk_off_multiplier": 0.4,
+      "vix_neutral_threshold": 20.0,
+      "vix_risk_off_threshold": 25.0
+    },
+    "volatility_sizing": {
+      "target_annual_vol": 0.35,
+      "min_multiplier": 0.4,
+      "max_multiplier": 1.1
+    },
+    "earnings_filter": {
+      "pre_earnings_days": 5,
+      "post_earnings_days": 1,
+      "pre_earnings_multiplier": 0.5,
+      "post_earnings_multiplier": 0.75
+    },
+    "valuation_filter": {
+      "cheap_score": 70,
+      "expensive_score": 30,
+      "cheap_multiplier": 1.1,
+      "neutral_multiplier": 1.0,
+      "expensive_multiplier": 0.75
+    }
+  },
+  "execution": {
+    "signal_timing": "after_close",
+    "execution_price": "next_available_close"
+  }
+}
